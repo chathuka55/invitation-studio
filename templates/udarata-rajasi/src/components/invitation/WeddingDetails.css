@@ -1,0 +1,265 @@
+.icard {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(70px, 9vw, 110px) clamp(28px, 7vw, 96px) clamp(40px, 6vw, 64px);
+  box-shadow: 0 50px 100px -40px rgba(20, 3, 4, 0.9), 0 0 0 1px rgba(40, 8, 10, 0.3);
+  color: var(--brown);
+}
+
+.icard__body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.icard__sunmoon {
+  width: 170px;
+}
+
+.icard__si {
+  margin: 6px 0 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+  color: var(--crimson);
+}
+
+.icard__title {
+  font-size: clamp(36px, 5vw, 60px);
+  color: var(--kandyan-red);
+}
+
+.icard__date {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  margin-top: 16px;
+  width: 100%;
+}
+
+.icard__side {
+  font: italic 400 clamp(22px, 2.8vw, 34px) / 1.15 var(--serif);
+  color: var(--kandyan-red);
+  border-block: 1px solid #9a7235;
+  padding: 10px 0;
+}
+
+.icard__side:first-child {
+  justify-self: end;
+}
+.icard__side:last-child {
+  justify-self: start;
+}
+
+.icard__day {
+  font: 400 clamp(110px, 17vw, 200px) / 0.85 var(--display);
+  color: var(--crimson);
+  letter-spacing: -0.02em;
+  text-shadow: 3px 3px 0 rgba(181, 138, 67, 0.35);
+}
+
+.icard__nekath {
+  margin: 10px 0 0;
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.icard__nekath .si {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--crimson);
+}
+
+.icard__div {
+  margin: 18px 0 12px;
+}
+
+.icard__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  border-block: 1px solid rgba(154, 114, 53, 0.45);
+}
+
+.icard__row > div {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 22px 12px;
+}
+
+.icard__row > div + div {
+  border-left: 1px solid rgba(154, 114, 53, 0.45);
+}
+
+.icard__row h3 {
+  margin: 2px 0 0;
+  font: 500 24px/1.2 var(--serif);
+  color: var(--kandyan-red);
+}
+
+.icard__row p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.icard__label {
+  font-size: 15px;
+  color: var(--crimson);
+}
+
+.icard__time {
+  font: 400 34px/1.15 var(--display) !important;
+  color: var(--crimson);
+  margin: 4px 0 !important;
+}
+
+.icard__note {
+  margin-top: 6px !important;
+  font-size: 13.5px !important;
+  color: rgba(53, 37, 29, 0.7);
+  max-width: 30ch;
+}
+
+.icard__venue,
+.icard__dress {
+  display: grid;
+  gap: 4px;
+  margin-top: 22px;
+  max-width: 52ch;
+}
+
+.icard__venue p,
+.icard__dress p {
+  margin: 0;
+}
+
+.icard .eyebrow {
+  color: var(--gold-deep);
+}
+
+.icard__venue-name {
+  font: 500 clamp(26px, 3vw, 34px) / 1.15 var(--serif);
+  color: var(--kandyan-red);
+}
+
+.icard__dress p:last-child {
+  font: italic 400 18px/1.5 var(--serif);
+}
+
+.icard__moon {
+  width: min(360px, 80%);
+  margin-top: 26px;
+}
+
+/* countdown */
+.countdown {
+  margin: clamp(56px, 8vw, 88px) auto 40px;
+  text-align: center;
+}
+
+.countdown__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid rgba(181, 138, 67, 0.55);
+}
+
+.countdown__list li {
+  display: grid;
+  gap: 4px;
+  padding: 20px 4px;
+  position: relative;
+}
+
+.countdown__list li + li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: rgba(181, 138, 67, 0.55);
+}
+
+.countdown__num {
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  font: 400 clamp(38px, 6vw, 62px) / 1 var(--display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ivory);
+}
+
+.countdown__digit {
+  display: inline-block;
+  animation: digit-in 0.7s var(--ease-silk) both;
+}
+
+@keyframes digit-in {
+  from {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.countdown__si {
+  font-size: 14px;
+  color: var(--gold-light);
+}
+
+.countdown__en {
+  font: 500 10px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--paper);
+  opacity: 0.8;
+}
+
+.countdown--done {
+  font: italic 400 30px/1.3 var(--serif);
+  color: var(--gold-light);
+}
+
+.details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .icard {
+    padding-inline: 22px;
+  }
+  .icard__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .icard__row > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(154, 114, 53, 0.45);
+  }
+  .icard__side {
+    font-size: 19px;
+  }
+  .countdown__en {
+    letter-spacing: 0.1em;
+    font-size: 9px;
+  }
+  .details__actions .btn {
+    width: 100%;
+    max-width: 340px;
+  }
+}

@@ -1,0 +1,299 @@
+/*
+  UDARATA RAJASI — design system
+  VOICE   royal, ceremonial, warm; the hush of a temple painting
+  IDEA    a Kandyan mural and a hand-lettered invitation card come to life
+  PICTURE the painted procession: crimson wall, gold Liyawel, the royal parasol
+  COLOUR  royal crimson fields, antique gold line-work, warm ivory and aged paper, leaf green accents
+  TYPE    Cormorant Garamond (display) · Playfair Display (numerals) · DM Sans (info) · Noto Serif Sinhala
+*/
+:root {
+  --crimson: #941f25;
+  --kandyan-red: #67191c;
+  --gold: #b58a43;
+  --gold-light: #d9b56f;
+  --gold-deep: #8a6630;
+  --ivory: #f4e9d2;
+  --terracotta: #a94e3e;
+  --leaf: #32634a;
+  --forest: #183d30;
+  --paper: #e9d9b9;
+  --brown: #35251d;
+  --lotus: #e7a8a0;
+
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sinhala: 'Noto Serif Sinhala', 'Iskoola Pota', 'Sinhala Sangam MN', serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: max(5vw, 20px);
+  --content: 1180px;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .6 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* painted-wall mottling */
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .04 0 0 0 0 .05 0 0 0 .9 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  /* faint gold Liyawel tile */
+  --liyawel-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23B58A43' stroke-width='1.1' stroke-linecap='round' opacity='.16'%3E%3Cpath d='M0 70c18-26 52-26 70 0s52 26 70 0'/%3E%3Cpath d='M35 51c-8-10-2-22 8-22 9 0 12 10 5 14-5 3-9-1-7-4'/%3E%3Cpath d='M105 89c8 10 2 22-8 22-9 0-12-10-5-14 5-3 9 1 7 4'/%3E%3Cpath d='M70 70c-4-12 2-22 12-24-2 10-6 18-12 24zM70 70c4 12-2 22-12 24 2-10 6-18 12-24z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='140' cy='140' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--kandyan-red);
+}
+
+body {
+  margin: 0;
+  font: 400 16px/1.65 var(--sans);
+  color: var(--ivory);
+  background: var(--kandyan-red);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--kandyan-red);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── surfaces ─────────────────────────────────── */
+.wall {
+  background-color: var(--crimson);
+  background-image: var(--grain-light), var(--liyawel-tile), var(--mottle),
+    radial-gradient(120% 90% at 50% 40%, var(--crimson) 30%, var(--kandyan-red) 100%);
+  background-size: 220px 220px, 140px 140px, 600px 600px, 100% 100%;
+  color: var(--ivory);
+}
+
+.paper {
+  background-color: var(--paper);
+  background-image: var(--grain),
+    radial-gradient(60% 40% at 18% 12%, rgba(181, 138, 67, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 88% 86%, rgba(169, 78, 62, 0.12), transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, #f2e6cc 40%, #e3cfa6 100%);
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+  color: var(--brown);
+}
+
+.forest {
+  background-color: var(--forest);
+  background-image: var(--grain-light), var(--liyawel-tile),
+    radial-gradient(100% 80% at 50% 30%, #1f4a3a, var(--forest) 70%);
+  background-size: 220px 220px, 140px 140px, 100% 100%;
+  color: var(--ivory);
+}
+
+.section {
+  position: relative;
+  padding: clamp(96px, 12vw, 168px) var(--gutter);
+  overflow: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  position: relative;
+}
+
+/* ── type ─────────────────────────────────────── */
+.si {
+  font-family: var(--sinhala);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.antique-gold {
+  color: var(--gold-light);
+  text-shadow: 0 1px 0 rgba(53, 37, 29, 0.35);
+}
+
+/* ── buttons ──────────────────────────────────── */
+.btn {
+  --b: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid var(--b);
+  border-radius: 2px;
+  background: transparent;
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--ease-silk);
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(217, 181, 111, 0.35);
+  pointer-events: none;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-silk);
+  z-index: -1;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: var(--kandyan-red);
+}
+
+.btn--solid {
+  background: linear-gradient(180deg, #c49a54, var(--gold) 55%, #9c7638);
+  color: var(--kandyan-red);
+  border-color: #7c5a26;
+}
+
+.btn--solid::before {
+  background: var(--kandyan-red);
+}
+
+.btn--solid:hover,
+.btn--solid:focus-visible {
+  color: var(--gold-light);
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* darker antique gold for line-work on light paper */
+.paper {
+  --gold: #9a7235;
+}
+.paper .wall,
+.wall .paper .wall {
+  --gold: #b58a43;
+}

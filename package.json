@@ -1,0 +1,20 @@
+{
+  "name": "invitation-studio",
+  "private": true,
+  "description": "Digital wedding invitation showcase + templates (npm workspaces).",
+  "workspaces": [
+    "showcase",
+    "templates/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:templates && npm run dev -w showcase",
+    "dev:ceylon": "npm run dev -w templates/ceylon-moonlit-garden",
+    "dev:kandyan": "npm run dev -w templates/udarata-rajasi",
+    "build:templates": "npm run build:studio -w templates/ceylon-moonlit-garden && npm run build:studio -w templates/udarata-rajasi",
+    "build": "npm run build:templates && npm run build -w showcase",
+    "preview": "npm run preview -w showcase"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

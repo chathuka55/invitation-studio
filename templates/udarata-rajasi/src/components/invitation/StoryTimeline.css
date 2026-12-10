@@ -1,0 +1,124 @@
+.journey__body {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.journey__vine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 80px;
+  translate: -50% 0;
+  overflow: visible;
+}
+
+.journey__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+}
+
+.moment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr);
+  align-items: center;
+}
+
+.moment__node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 46px;
+  height: 46px;
+  z-index: 1;
+  filter: drop-shadow(0 6px 10px rgba(30, 5, 6, 0.45));
+}
+
+.moment__year {
+  grid-row: 1;
+  font: italic 400 clamp(52px, 7vw, 92px) / 1 var(--display);
+  color: var(--gold-light);
+  text-shadow: 0 2px 0 rgba(40, 8, 10, 0.4);
+}
+
+.moment__card {
+  grid-row: 1;
+  position: relative;
+  max-width: 400px;
+  padding: 26px 28px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(154, 114, 53, 0.4);
+  outline-offset: -7px;
+  box-shadow: 0 24px 50px -26px rgba(20, 3, 4, 0.8);
+}
+
+.moment__card h3 {
+  margin: 0 0 8px;
+  font: 500 clamp(24px, 2.4vw, 30px) / 1.15 var(--serif);
+  color: var(--kandyan-red);
+}
+
+.moment__card p {
+  margin: 0;
+  font-size: 15.5px;
+  color: rgba(53, 37, 29, 0.85);
+}
+
+.moment--l .moment__card {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+.moment--l .moment__year {
+  grid-column: 3;
+  justify-self: start;
+  padding-left: 8px;
+}
+.moment--r .moment__card {
+  grid-column: 3;
+  justify-self: start;
+}
+.moment--r .moment__year {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: 8px;
+}
+
+.journey__end {
+  margin-top: clamp(56px, 8vw, 96px) !important;
+}
+
+@media (max-width: 760px) {
+  .journey__vine {
+    left: 23px;
+  }
+  .moment,
+  .moment--l,
+  .moment--r {
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .moment__node {
+    grid-column: 1;
+  }
+  .moment--l .moment__year,
+  .moment--r .moment__year {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    padding: 0;
+    font-size: 48px;
+  }
+  .moment--l .moment__card,
+  .moment--r .moment__card {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+    text-align: left;
+    margin-top: 10px;
+  }
+}

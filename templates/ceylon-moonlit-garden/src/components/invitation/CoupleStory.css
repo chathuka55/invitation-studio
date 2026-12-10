@@ -1,0 +1,274 @@
+.story {
+  padding-top: clamp(110px, 14vw, 190px);
+}
+
+.story__corner {
+  position: absolute;
+  top: 0;
+  width: clamp(150px, 22vw, 300px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.story__corner--l {
+  left: 0;
+}
+.story__corner--r {
+  right: 0;
+}
+
+/* ── portraits ─────────────────────────────── */
+.couple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 4vw, 56px);
+  max-width: 980px;
+  margin: 0 auto clamp(96px, 12vw, 160px);
+}
+
+.portrait {
+  margin: 0;
+  display: grid;
+  gap: 28px;
+}
+
+.portrait--groom {
+  margin-top: clamp(40px, 9vw, 120px);
+}
+
+.portrait__frame {
+  position: relative;
+  width: min(100%, 380px);
+  justify-self: center;
+}
+
+.portrait__media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 6px 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-paper);
+  background: var(--beige);
+}
+
+.portrait__media > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait__outline {
+  position: absolute;
+  inset: 0;
+  translate: 16px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 6px 6px;
+}
+
+.portrait--groom .portrait__outline {
+  translate: -16px 16px;
+}
+
+.portrait__caption {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  max-width: 380px;
+  justify-self: center;
+}
+
+.portrait__role {
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.portrait__name {
+  font: 400 clamp(32px, 3.6vw, 44px) / 1.05 var(--serif);
+  color: var(--forest);
+}
+
+.portrait__name em {
+  font-weight: 300;
+  color: var(--gold-deep);
+}
+
+.portrait__family {
+  font: italic 400 17px/1.3 var(--serif);
+  color: rgba(23, 25, 22, 0.65);
+}
+
+.portrait__intro {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgba(23, 25, 22, 0.78);
+  max-width: 36ch;
+}
+
+.couple__and {
+  position: relative;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: clamp(70px, 9vw, 120px);
+  margin-top: -60px;
+}
+
+.couple__and svg {
+  width: 100%;
+  opacity: 0.9;
+}
+
+.couple__and .script {
+  position: absolute;
+  font-size: clamp(40px, 5vw, 64px);
+  color: var(--gold-deep);
+  text-shadow: 0 0 12px #fbf6ea, 0 0 4px #fbf6ea;
+}
+
+/* ── timeline ──────────────────────────────── */
+.story-line {
+  position: relative;
+  margin: 0 auto;
+  max-width: 980px;
+}
+
+.story-line__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(40px, 6vw, 72px);
+}
+
+.story-line__track {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  translate: -50% 0;
+  background: rgba(156, 127, 72, 0.22);
+}
+
+.story-line__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--gold-light), var(--gold), var(--gold-deep));
+  transform-origin: top;
+}
+
+.moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+}
+
+.moment__node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 15px;
+  height: 15px;
+  rotate: 45deg;
+  border: 1px solid var(--gold);
+  background: var(--ivory);
+  transform: scale(0.7);
+  z-index: 1;
+}
+
+.moment__year {
+  grid-row: 1;
+  font: 300 clamp(48px, 6vw, 84px) / 1 var(--serif);
+  color: rgba(198, 166, 107, 0.12);
+  -webkit-text-stroke: 1px var(--gold-deep);
+  letter-spacing: 0.02em;
+}
+
+.moment__card {
+  grid-row: 1;
+  max-width: 400px;
+}
+
+.moment__card h3 {
+  margin: 0 0 8px;
+  font: 500 clamp(24px, 2.4vw, 30px) / 1.15 var(--serif);
+  color: var(--forest);
+}
+
+.moment__card p {
+  margin: 0;
+  color: rgba(23, 25, 22, 0.75);
+  font-size: 15.5px;
+}
+
+.moment--left .moment__card {
+  grid-column: 1;
+  justify-self: end;
+  text-align: right;
+}
+.moment--left .moment__year {
+  grid-column: 3;
+  justify-self: start;
+}
+.moment--right .moment__card {
+  grid-column: 3;
+  justify-self: start;
+}
+.moment--right .moment__year {
+  grid-column: 1;
+  justify-self: end;
+}
+
+@media (max-width: 760px) {
+  .couple {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .portrait--groom {
+    margin-top: 0;
+  }
+  .portrait__frame {
+    width: min(78%, 340px);
+  }
+  .couple__and {
+    margin: -10px 0;
+    width: 76px;
+  }
+
+  .story-line__track {
+    left: 7px;
+    translate: 0 0;
+  }
+  .moment,
+  .moment--left,
+  .moment--right {
+    grid-template-columns: 15px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  .moment__node {
+    grid-column: 1;
+    margin-top: 14px;
+  }
+  .moment--left .moment__year,
+  .moment--right .moment__year {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    font-size: 46px;
+  }
+  .moment--left .moment__card,
+  .moment--right .moment__card {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+}

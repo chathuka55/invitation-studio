@@ -1,0 +1,115 @@
+/* ── Liyawel border frame ─────────────────────── */
+.liyawel-border {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liyawel-border__rule {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid;
+  outline: 1px solid rgba(181, 138, 67, 0.55);
+  outline-offset: -8px;
+}
+
+.liyawel-border__c {
+  position: absolute;
+  width: var(--corner);
+  height: var(--corner);
+}
+
+.liyawel-border__c--tl {
+  top: -2px;
+  left: -2px;
+}
+.liyawel-border__c--tr {
+  top: -2px;
+  right: -2px;
+}
+.liyawel-border__c--bl {
+  bottom: -2px;
+  left: -2px;
+}
+.liyawel-border__c--br {
+  bottom: -2px;
+  right: -2px;
+}
+
+.liyawel-band {
+  display: block;
+  width: 100%;
+  height: 40px;
+}
+
+.liyawel-border__band {
+  position: absolute;
+  left: calc(var(--corner) * 0.92);
+  right: calc(var(--corner) * 0.92);
+  width: auto;
+  height: 22px;
+  overflow: hidden;
+  opacity: 0.9;
+}
+
+.liyawel-border__band--t {
+  top: 12px;
+}
+.liyawel-border__band--b {
+  bottom: 12px;
+  transform: scaleY(-1);
+}
+
+.liyawel-divider {
+  width: min(380px, 80vw);
+  height: auto;
+  margin-inline: auto;
+}
+
+.liyawel-ornament {
+  width: 150px;
+  height: auto;
+}
+
+/* ── round medallion ──────────────────────────── */
+.floral-frame {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.floral-frame__media {
+  position: absolute;
+  inset: 9.6%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(103, 25, 28, 0.6), 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+.floral-frame__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── arch frame ───────────────────────────────── */
+.arch-frame {
+  position: relative;
+  aspect-ratio: 400 / 520;
+}
+
+.arch-frame__media {
+  position: absolute;
+  inset: 8% 9% 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+
+.arch-frame__lines,
+.arch-frame__deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

@@ -1,0 +1,121 @@
+.closing {
+  position: relative;
+  min-height: 120svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(120px, 16vw, 200px) var(--gutter) 120px;
+  overflow: clip;
+  text-align: center;
+}
+
+.garden-stack {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.closing__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--forest) 0%, transparent 24%),
+    radial-gradient(60% 46% at 50% 46%, rgba(12, 27, 21, 0.72), transparent 75%);
+}
+
+.closing__corner {
+  position: absolute;
+  top: 0;
+  width: clamp(150px, 22vw, 300px);
+  opacity: 0.7;
+}
+
+.closing__corner--tl {
+  left: 0;
+}
+.closing__corner--tr {
+  right: 0;
+}
+
+.closing__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.4vh, 24px);
+  max-width: 900px;
+}
+
+.closing__spray {
+  width: min(380px, 80vw);
+}
+
+.closing__line {
+  font-size: clamp(40px, 6.4vw, 84px);
+  color: var(--ivory);
+  max-width: 14ch;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+}
+
+.closing__names {
+  margin: 8px 0 0;
+  font-size: clamp(56px, 9vw, 120px);
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(198, 166, 107, 0.35);
+  line-height: 1.1;
+  padding: 0 0.2em;
+}
+
+.closing__names span {
+  font-size: 0.7em;
+}
+
+.closing__meta {
+  display: grid;
+  gap: 6px;
+}
+
+.closing__meta p {
+  margin: 0;
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.closing__meta .closing__tag {
+  font: italic 400 19px/1.3 var(--serif);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--sage);
+}
+
+.closing__signoff {
+  margin: clamp(16px, 3vh, 30px) 0 8px;
+  font: italic 300 clamp(26px, 3vw, 36px) / 1.2 var(--serif);
+  color: var(--beige);
+  padding: 0 0.2em;
+}
+
+.closing__replay {
+  margin-top: 8px;
+  background: rgba(20, 43, 34, 0.6);
+}
+
+.closing__footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 var(--gutter);
+  font-size: 12px;
+  color: rgba(247, 242, 233, 0.5);
+}
+
+.closing__sample {
+  font-size: 11.5px;
+  color: rgba(167, 176, 154, 0.75);
+}

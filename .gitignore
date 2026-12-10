@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output (Vercel rebuilds these)
+dist/
+dist-single/
+showcase/public/templates/
+
+# tooling
+*.tsbuildinfo
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+.env*

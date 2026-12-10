@@ -1,0 +1,446 @@
+.rsvp {
+  position: relative;
+}
+
+.rsvp__corner {
+  position: absolute;
+  bottom: 0;
+  width: clamp(150px, 22vw, 300px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.rsvp__corner--bl {
+  left: 0;
+}
+.rsvp__corner--br {
+  right: 0;
+}
+
+.rsvp .section-heading {
+  margin-bottom: 18px;
+}
+
+.rsvp__deadline {
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  text-align: center;
+  font: italic 400 19px/1.4 var(--serif);
+  color: rgba(23, 25, 22, 0.7);
+}
+
+.rsvp__deadline strong {
+  font-weight: 500;
+  color: var(--gold-deep);
+}
+
+.rsvp__card {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) clamp(20px, 6vw, 64px);
+  background-color: #fbf8f2;
+  background-image: var(--grain);
+  border-radius: 4px;
+  box-shadow: var(--shadow-paper);
+}
+
+.rsvp__card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  pointer-events: none;
+}
+
+.rsvp__card::after {
+  content: '';
+  position: absolute;
+  inset: 17px;
+  border: 1px solid rgba(198, 166, 107, 0.22);
+  pointer-events: none;
+}
+
+.rsvp__form {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 30px;
+}
+
+/* ── fields ─────────────────────────────────── */
+.field {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.field label,
+.field legend,
+.field__label {
+  padding: 0;
+  font: 500 11.5px/1.3 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.field legend {
+  margin-bottom: 10px;
+}
+
+.field small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: rgba(23, 25, 22, 0.5);
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.field input[type='text'],
+.field textarea {
+  width: 100%;
+  padding: 8px 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 25, 22, 0.22);
+  background: transparent;
+  font: 400 22px/1.35 var(--serif);
+  color: var(--soft-black);
+  border-radius: 0;
+  resize: vertical;
+  transition: border-color 0.4s;
+}
+
+.field textarea {
+  font-size: 19px;
+  min-height: 96px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(23, 25, 22, 0.32);
+  font-style: italic;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+}
+
+.field__control {
+  position: relative;
+  display: block;
+}
+
+.field__control textarea {
+  display: block;
+}
+
+.field__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-silk);
+}
+
+.field__control:focus-within .field__line {
+  transform: scaleX(1);
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-bottom-color: #a2493a;
+}
+
+.field__error {
+  margin: 0;
+  font-size: 13.5px;
+  color: #9a3f30;
+}
+
+.field__count {
+  justify-self: end;
+  font-size: 12px;
+  color: rgba(23, 25, 22, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__count.is-over {
+  color: #9a3f30;
+}
+
+/* attendance choices */
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.field .choice,
+.field .meal {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 18px 18px 54px;
+  min-height: 72px;
+  border: 1px solid rgba(23, 25, 22, 0.16);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--soft-black) !important;
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-silk);
+}
+
+.choice:hover,
+.meal:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.choice input,
+.meal input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choice:has(input:focus-visible),
+.meal:has(input:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.choice.is-on,
+.meal.is-on {
+  border-color: var(--gold);
+  background: rgba(198, 166, 107, 0.12);
+  box-shadow: 0 10px 24px -16px rgba(156, 127, 72, 0.8);
+}
+
+.choice__mark {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 0.4s;
+}
+
+.choice__mark svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.5s var(--ease-silk) 0.1s;
+}
+
+.choice.is-on .choice__mark {
+  background: var(--gold);
+}
+
+.choice.is-on .choice__mark svg {
+  stroke-dashoffset: 0;
+}
+
+.choice__title,
+.meal__title {
+  font: 500 20px/1.2 var(--serif);
+}
+
+.choice__hint,
+.meal__hint {
+  font: 400 13px/1.3 var(--sans);
+  color: rgba(23, 25, 22, 0.58);
+}
+
+.rsvp__extra {
+  overflow: hidden;
+  display: grid;
+  gap: 30px;
+}
+
+.rsvp__extra > :first-child {
+  margin-top: 2px;
+}
+
+/* stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.stepper button {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: transparent;
+  font: 300 24px/1 var(--serif);
+  color: var(--forest);
+  transition: background 0.3s, color 0.3s;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--ivory);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper output {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  font: 400 34px/1 var(--serif);
+  color: var(--forest);
+}
+
+.stepper output span {
+  display: block;
+}
+
+.stepper__max {
+  font: italic 400 16px/1.2 var(--serif);
+  color: rgba(23, 25, 22, 0.55);
+}
+
+/* meals */
+.meals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.field .meal {
+  padding: 14px 16px;
+  min-height: 64px;
+}
+
+/* submit */
+.rsvp__submit {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.rsvp__submit .btn {
+  min-width: 240px;
+}
+
+.rsvp__submit .btn:disabled {
+  cursor: progress;
+}
+
+.rsvp__demo-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(23, 25, 22, 0.5);
+  text-align: center;
+}
+
+.rsvp__failed {
+  text-align: center;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* success */
+.rsvp__done {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 12px 0;
+  overflow: hidden;
+}
+
+.rsvp__seal {
+  width: 120px;
+  filter: drop-shadow(0 10px 14px rgba(60, 40, 10, 0.3));
+}
+
+.rsvp__thanks {
+  margin: 0 0 12px;
+  font-size: clamp(44px, 6vw, 64px);
+  color: var(--gold-deep);
+}
+
+.rsvp__summary {
+  margin: 0 auto 14px;
+  max-width: 34ch;
+  font: italic 400 22px/1.4 var(--serif);
+  color: var(--forest);
+}
+
+.rsvp__mode {
+  margin: 0 auto 22px;
+  max-width: 46ch;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(23, 25, 22, 0.62);
+  background: rgba(198, 166, 107, 0.1);
+  border-radius: 4px;
+}
+
+.rsvp__bloom {
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 140px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .choices,
+  .meals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rsvp__submit .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
