@@ -36,7 +36,9 @@ export default function RoyalReveal({ play }: { play: boolean }) {
           .from('.reveal__cue', { autoAlpha: 0, duration: 1 }, 3.2)
 
         gsap.to('.reveal__bg', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
-        gsap.to('.reveal__panel', { yPercent: -12, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+        // Drift on a wrapper, not the panel itself: the intro above also animates the panel's
+        // opacity, and two tweens on one property make the title vanish after a scroll.
+        gsap.to('.reveal__drift', { yPercent: -12, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
       })
     },
     { scope: root },
@@ -54,48 +56,50 @@ export default function RoyalReveal({ play }: { play: boolean }) {
       </div>
       <Particles kind="petals" density={0.55} />
 
-      <div className="reveal__panel">
-        <LiyawelCorner className="reveal__c reveal__c--tl" />
-        <LiyawelCorner className="reveal__c reveal__c--tr" flipX />
-        <LiyawelCorner className="reveal__c reveal__c--bl" flipY />
-        <LiyawelCorner className="reveal__c reveal__c--br" flipX flipY />
+      <div className="reveal__drift">
+        <div className="reveal__panel">
+          <LiyawelCorner className="reveal__c reveal__c--tl" />
+          <LiyawelCorner className="reveal__c reveal__c--tr" flipX />
+          <LiyawelCorner className="reveal__c reveal__c--bl" flipY />
+          <LiyawelCorner className="reveal__c reveal__c--br" flipX flipY />
 
-        <SunMoon className="reveal__sunmoon" />
-        <p className="si reveal__si" lang="si">
-          ශුභ මංගලම්
-        </p>
-        <p className="eyebrow reveal__kicker">With the blessings of our families</p>
+          <SunMoon className="reveal__sunmoon" />
+          <p className="si reveal__si" lang="si">
+            ශුභ මංගලම්
+          </p>
+          <p className="eyebrow reveal__kicker">With the blessings of our families</p>
 
-        <h1 id="reveal-title" className="reveal__names">
-          <span className="reveal__person">
-            <span className="si reveal__siname" lang="si" aria-hidden="true">
-              {bride.sinhalaName}
+          <h1 id="reveal-title" className="reveal__names">
+            <span className="reveal__person">
+              <span className="si reveal__siname" lang="si" aria-hidden="true">
+                {bride.sinhalaName}
+              </span>
+              <span className="reveal__name">{bride.firstName}</span>
             </span>
-            <span className="reveal__name">{bride.firstName}</span>
-          </span>
-          <span className="reveal__and" aria-hidden="true">
-            and
-          </span>
-          <span className="sr-only"> and </span>
-          <span className="reveal__person">
-            <span className="si reveal__siname" lang="si" aria-hidden="true">
-              {groom.sinhalaName}
+            <span className="reveal__and" aria-hidden="true">
+              and
             </span>
-            <span className="reveal__name">{groom.firstName}</span>
-          </span>
-        </h1>
+            <span className="sr-only"> and </span>
+            <span className="reveal__person">
+              <span className="si reveal__siname" lang="si" aria-hidden="true">
+                {groom.sinhalaName}
+              </span>
+              <span className="reveal__name">{groom.firstName}</span>
+            </span>
+          </h1>
 
-        <LiyawelDivider className="reveal__div" />
-        <p className="reveal__lede">Joyfully invite you to celebrate their wedding</p>
-        <p className="reveal__date">
-          <span>{weddingDate.weekday}</span>
-          <i aria-hidden="true" />
-          <span>
-            {weddingDate.day} {weddingDate.month} {weddingDate.year}
-          </span>
-          <i aria-hidden="true" />
-          <span>{venue.location}</span>
-        </p>
+          <LiyawelDivider className="reveal__div" />
+          <p className="reveal__lede">Joyfully invite you to celebrate their wedding</p>
+          <p className="reveal__date">
+            <span>{weddingDate.weekday}</span>
+            <i aria-hidden="true" />
+            <span>
+              {weddingDate.day} {weddingDate.month} {weddingDate.year}
+            </span>
+            <i aria-hidden="true" />
+            <span>{venue.location}</span>
+          </p>
+        </div>
       </div>
 
       <div className="reveal__cue" aria-hidden="true">

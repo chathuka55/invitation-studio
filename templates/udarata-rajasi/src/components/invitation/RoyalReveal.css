@@ -27,10 +27,16 @@
     linear-gradient(180deg, rgba(103, 25, 28, 0.55), rgba(103, 25, 28, 0.15) 30%, rgba(103, 25, 28, 0.2) 70%, var(--kandyan-red));
 }
 
-.reveal__panel {
+.reveal__drift {
   position: relative;
   z-index: 2;
   width: min(720px, 100%);
+  will-change: transform;
+}
+
+.reveal__panel {
+  position: relative;
+  width: 100%;
   display: grid;
   justify-items: center;
   gap: clamp(6px, 1.4vh, 12px);
