@@ -1,4 +1,4 @@
-# Ārādhanā - digital wedding invitation studio
+# Ārādhanā — digital wedding invitation studio
 
 One project with three parts:
 
